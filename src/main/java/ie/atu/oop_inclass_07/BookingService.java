@@ -1,4 +1,22 @@
 package ie.atu.oop_inclass_07;
 
+import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
+@Service
 public class BookingService {
+    private  final List<Booking> bookings = new ArrayList<>();
+    private Long idCounter = 1L;
+
+    public List<Booking> getAllBookings() {return bookings;}
+
+public Optional<Booking> getBookingById(Long id){
+        return bookings.stream()
+                .filter(b -> b.getBookingId().equals(id))
+                .findFirst();
+}
+
 }
