@@ -27,7 +27,7 @@ public class Booking {
 
     public Booking(){}
 
-    public Booking(LongBookingId,String cameraNumber,String studentEmail,
+    public Booking(Long BookingId,String cameraNumber,String studentEmail,
                    LocalDate bookingDate,LocalTime startHour,Integer durationHours)
     {
         this.bookingId=bookingId;
@@ -37,6 +37,23 @@ public class Booking {
         this.startHour=startHour;
         this.durationHours=durationHours;
     }
+    public Long getBookingId() {return bookingId;}
+    public void setBookingId(Long bookingId) {this.bookingId = bookingId;}
+
+    public String getCameraNumber() {return cameraNumber;}
+    public void setCameraNumber(String cameraNumber) {this.cameraNumber = cameraNumber;}
+
+    public String getStudentEmail() {return studentEmail;}
+    public void setStudentEmail(String studentEmail) {this.studentEmail = studentEmail;}
+
+    public LocalDate getBookingDate() {return bookingDate;}
+    public void setBookingDate(LocalDate bookingDate) {this.bookingDate = bookingDate;}
+
+    public LocalTime getStartHour() {return startHour;}
+    public void setStartHour(LocalTime startHour) {this.startHour = startHour;}
+
+    public Integer getDurationHours() {return durationHours;}
+    public void setDurationHours(Integer durationHours) {this.durationHours = durationHours;}
 }
 
 

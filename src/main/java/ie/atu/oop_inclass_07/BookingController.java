@@ -1,8 +1,13 @@
 package ie.atu.oop_inclass_07;
 
 import jakarta.validation;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 import java.util.List;
 @RestController
@@ -23,6 +28,12 @@ public class BookingController {
         return bookingService.getBookingById(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
+    }
+
+    @PostMapping
+    public ResponseEntity<Booking> createBooking(@Valid @RequestBody Booking booking){
+        Booking created = bookingService.createBooking(booking);
+        return ResponseEntity.ok(created);
     }
 
 }

@@ -18,5 +18,9 @@ public Optional<Booking> getBookingById(Long id){
                 .filter(b -> b.getBookingId().equals(id))
                 .findFirst();
 }
-
+public Booking createBooking(Booking booking){
+        booking.setBookingId(idCounter++);
+        bookings.add(booking);
+        return booking;
+}
 }
